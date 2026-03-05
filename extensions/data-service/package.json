@@ -1,0 +1,15 @@
+{
+  "name": "@openclaw/data-service",
+  "version": "2026.3.5",
+  "private": true,
+  "description": "OpenClaw Data-Service connector discovery and lookup tools",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

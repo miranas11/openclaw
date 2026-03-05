@@ -1,0 +1,27 @@
+{
+  "id": "context-service",
+  "name": "Context-Service Ontology & Ingestion",
+  "description": "Ontology regeneration, workflow polling, and ingestion tools for the Wexa Context-Service",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "description": "Enable/disable the Context-Service tools"
+      },
+      "url": {
+        "type": "string",
+        "description": "Base URL for the Context-Service API"
+      },
+      "serverKey": {
+        "type": "string",
+        "description": "Server key for authentication (x-server-key header)"
+      },
+      "timeoutMs": {
+        "type": "number",
+        "description": "Request timeout in milliseconds"
+      }
+    }
+  }
+}

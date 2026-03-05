@@ -266,7 +266,19 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
 
+  extensions/context-service:
+    dependencies:
+      '@sinclair/typebox':
+        specifier: 0.34.48
+        version: 0.34.48
+
   extensions/copilot-proxy: {}
+
+  extensions/data-service:
+    dependencies:
+      '@sinclair/typebox':
+        specifier: 0.34.48
+        version: 0.34.48
 
   extensions/diagnostics-otel:
     dependencies:

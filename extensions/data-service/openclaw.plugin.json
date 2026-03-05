@@ -1,0 +1,27 @@
+{
+  "id": "data-service",
+  "name": "Data-Service Connectors",
+  "description": "Connector discovery and lookup tools for the Wexa Data-Service API",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "description": "Enable/disable the Data-Service connector tools"
+      },
+      "url": {
+        "type": "string",
+        "description": "Base URL for the Data-Service API"
+      },
+      "serverKey": {
+        "type": "string",
+        "description": "Server key for system calls (x-server-key header)"
+      },
+      "timeoutMs": {
+        "type": "number",
+        "description": "Request timeout in milliseconds"
+      }
+    }
+  }
+}

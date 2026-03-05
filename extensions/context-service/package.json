@@ -1,0 +1,15 @@
+{
+  "name": "@openclaw/context-service",
+  "version": "2026.3.5",
+  "private": true,
+  "description": "OpenClaw Context-Service ontology and ingestion tools",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
