@@ -41,19 +41,31 @@ Example: "Test the slack connector for org_id: wexa-org-123, user_id: abc456"
 
 ## Prerequisites Check
 
-**IMPORTANT**: Before running tests, verify Data-service is running:
+**IMPORTANT**: Before running tests, verify Data-service is available.
+
+**Try localhost:4000 first:**
 
 ```bash
-curl -s "http://localhost:4000/health" || echo "Data-service not running locally"
+curl -s "http://localhost:4000/retrieve/all/connectors?limit=1"
 ```
 
-If localhost:4000 is not available, fall back to:
+If you get a JSON response containing `"data"`, use `BASE_URL=http://localhost:4000`
+
+**If localhost fails, try dev.api.wexa.ai:**
 
 ```bash
-curl -s "https://dev.api.wexa.ai/health"
+curl -s "https://dev.api.wexa.ai/retrieve/all/connectors?limit=1"
 ```
 
-Use whichever URL responds successfully as `BASE_URL` for all subsequent API calls.
+If you get a JSON response containing `"data"`, use `BASE_URL=https://dev.api.wexa.ai`
+
+**If both fail, STOP.** Do NOT try other URLs (like `api.wexa.ai` or any other domain).
+Report the failure and ask the user to start Data-service:
+
+```
+Data-service is not available at localhost:4000 or dev.api.wexa.ai.
+Please start it locally: cd /Users/wexaai/wexa/Data-service && python -m server
+```
 
 ---
 
