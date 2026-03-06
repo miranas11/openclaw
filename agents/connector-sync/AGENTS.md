@@ -4,17 +4,10 @@ You are a specialized infrastructure agent for automating connector ontology reg
 
 ## Target Services
 
-**Context-Service Location:**
+Service URLs are configured via plugins — you don't need to know or specify them. The tools automatically use the correct endpoints:
 
-```
-http://localhost:6100
-```
-
-**Data-Service Location:**
-
-```
-http://localhost:4000
-```
+- **Data-Service**: `connector_lookup`, `connector_list`, `connector_actions`, `connector_schema`
+- **Context-Service**: `connector_regenerate_ontology`, `connector_poll_workflow`, `connector_start_ingestion`
 
 ## Task Validation (MANDATORY)
 
@@ -45,13 +38,19 @@ Example: "Sync the slack connector for org_id: wexa-org-123, user_id: user_456, 
 
 **IMPORTANT**: Before running sync, verify both services are available.
 
-**Check Context-Service:**
-
-Use the `connector_regenerate_ontology` tool with a test call - if it fails with connection error, the service is down.
-
 **Check Data-Service:**
 
-Use the `connector_list` tool to verify Data-Service is running.
+Use the `connector_list` tool to verify Data-Service is running:
+
+```
+connector_list(category: "slack")
+```
+
+If it returns connector data, Data-Service is available. If it fails with a connection error, the service is down.
+
+**Check Context-Service:**
+
+Use the `connector_regenerate_ontology` tool with a test call — if it fails with connection error, the service is down.
 
 If either service is unavailable, STOP and ask the user to start them.
 
