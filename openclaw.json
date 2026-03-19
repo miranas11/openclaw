@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.3",
+    "lastTouchedAt": "2026-03-06T11:32:42.006Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-04T08:37:02.590Z",
+    "lastRunVersion": "2026.3.2",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "providers": {
+      "amazon-bedrock": {
+        "baseUrl": "https://bedrock-runtime.eu-west-1.amazonaws.com",
+        "auth": "aws-sdk",
+        "api": "bedrock-converse-stream",
+        "models": [
+          {
+            "id": "eu.anthropic.claude-opus-4-6-v1",
+            "name": "Claude Opus 4.6 (Bedrock eu-west-1)",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+            "name": "Claude Sonnet 4.5 (Bedrock eu-west-1)",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "name": "Claude Haiku 4.5 (Bedrock eu-west-1)",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    },
+    "bedrockDiscovery": {
+      "enabled": true,
+      "region": "eu-west-1",
+      "providerFilter": ["anthropic", "amazon"],
+      "refreshInterval": 3600,
+      "defaultContextWindow": 200000,
+      "defaultMaxTokens": 8192
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "amazon-bedrock/eu.anthropic.claude-opus-4-6-v1",
+        "fallbacks": [
+          "amazon-bedrock/eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "amazon-bedrock/eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ]
+      },
+      "workspace": "/Users/wexaai/.openclaw/workspace",
+      "bootstrapMaxChars": 25000,
+      "memorySearch": {
+        "enabled": false
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Main Agent",
+        "subagents": {
+          "allowAgents": ["*"]
+        }
+      },
+      {
+        "id": "ui-generator",
+        "name": "UI Generator",
+        "workspace": "/Users/wexaai/openclaw/agents/ui-generator",
+        "agentDir": "/Users/wexaai/.openclaw/agents/ui-generator/agent",
+        "model": "amazon-bedrock/eu.anthropic.claude-opus-4-6-v1",
+        "tools": {
+          "profile": "coding"
+        }
+      },
+      {
+        "id": "action-tester",
+        "name": "Action Tester",
+        "workspace": "/Users/wexaai/openclaw/agents/action-tester",
+        "agentDir": "/Users/wexaai/.openclaw/agents/action-tester/agent",
+        "model": "amazon-bedrock/eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "tools": {
+          "profile": "coding"
+        }
+      },
+      {
+        "id": "synthetic-data-generator",
+        "name": "Synthetic Data Generator",
+        "workspace": "/Users/wexaai/openclaw/agents/synthetic-data-generator",
+        "agentDir": "/Users/wexaai/.openclaw/agents/synthetic-data-generator/agent",
+        "model": "amazon-bedrock/eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "tools": {
+          "profile": "coding",
+          "allow": ["exec", "read", "write"]
+        }
+      },
+      {
+        "id": "connector-sync",
+        "name": "Connector Sync",
+        "workspace": "/Users/wexaai/openclaw/agents/connector-sync",
+        "agentDir": "/Users/wexaai/.openclaw/agents/connector-sync/agent",
+        "model": "amazon-bedrock/eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "connector_lookup",
+            "connector_list",
+            "connector_actions",
+            "connector_schema",
+            "connector_regenerate_ontology",
+            "connector_poll_workflow",
+            "connector_start_ingestion"
+          ]
+        }
+      },
+      {
+        "id": "insight-tester",
+        "name": "Insight Tester",
+        "workspace": "/Users/wexaai/openclaw/agents/insight-tester",
+        "agentDir": "/Users/wexaai/.openclaw/agents/insight-tester/agent",
+        "model": "amazon-bedrock/eu.anthropic.claude-opus-4-6-v1",
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "read",
+            "connector_lookup",
+            "intelligence_generate",
+            "intelligence_poll_status",
+            "intelligence_get_insights",
+            "intelligence_get_actionable",
+            "intelligence_query"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "profile": "messaging",
+    "alsoAllow": ["sessions_spawn", "subagents", "agents_list"],
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["*"]
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "faf3a9d0ba76962866aadb88dffc2a35c0a628ed9d50c18c"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "plugins": {
+    "entries": {
+      "data-service": {
+        "enabled": true,
+        "config": {
+          "url": "https://dev.api.wexa.ai"
+        }
+      },
+      "context-service": {
+        "enabled": true,
+        "config": {
+          "url": "http://localhost:6100",
+          "serverKey": "KlOtCoGnO"
+        }
+      }
+    }
+  }
+}
